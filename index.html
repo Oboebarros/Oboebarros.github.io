@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Barros – Oboísta & Desarrollador</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --gold: #b8933a;
+    --gold-light: #d4aa55;
+    --muted: #4a4540;
+    --border: #b8b2a6;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── HEADER / HERO ── */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '𝄞';
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    transform: translateY(-60%) rotate(-8deg);
+    font-size: clamp(14rem, 30vw, 24rem);
+    color: var(--gold);
+    opacity: 0.06;
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .floating-symbols {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floating-symbols span {
+    position: absolute;
+    font-family: var(--mono);
+    color: var(--gold);
+    opacity: 0.07;
+    user-select: none;
+    animation: floatDrift linear infinite;
+  }
+
+  @keyframes floatDrift {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.07; }
+    50%  { opacity: 0.04; }
+    100% { transform: translateY(-120px) rotate(10deg); opacity: 0.07; }
+  }
+
+  header > *:not(.floating-symbols) { position: relative; z-index: 1; }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 2rem;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.45s;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 48ch;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .scroll-hint {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 3rem;
+    background: var(--border);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 8rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ── SOBRE MÍ ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .about-text p strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .about-aside {
+    border-left: 1px solid var(--border);
+    padding-left: 3rem;
+  }
+
+  .aside-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .aside-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .aside-items {
+    list-style: none;
+  }
+
+  .aside-items li {
+    font-size: 0.95rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .aside-items li span {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--border);
+  }
+
+  /* ── PROYECTOS ── */
+  .project-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .project-card:first-of-type { border-top: 1px solid var(--border); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--border);
+    letter-spacing: 0.1em;
+    padding-top: 0.3rem;
+  }
+
+  .project-info h3 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-info p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 56ch;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .project-link {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .project-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── VISIÓN ── */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .vision-item {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .vision-item:last-child { border-right: none; }
+
+  .vision-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    font-style: normal;
+  }
+
+  .vision-item h4 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .vision-item p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACTO ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s;
+    font-size: 1.1rem;
+  }
+
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+
+  .contact-link:hover { color: var(--gold); }
+
+  .contact-link span {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-quote {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--muted);
+    padding-left: 2rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header, section { padding: 2rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-aside { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2rem; }
+    .vision-grid { grid-template-columns: 1fr; }
+    .vision-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+    .project-card { grid-template-columns: 1fr; gap: 1rem; }
+    .project-link { width: fit-content; }
+    nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="floating-symbols" aria-hidden="true">
+    <span style="left:6%;top:12%;font-size:2.2rem;animation-duration:18s;">𝄞</span>
+    <span style="left:16%;top:58%;font-size:0.75rem;animation-duration:22s;font-family:monospace;">{ }</span>
+    <span style="left:28%;top:22%;font-size:1.8rem;animation-duration:15s;">♩</span>
+    <span style="left:40%;top:68%;font-size:0.72rem;animation-duration:20s;font-family:monospace;">&lt;/div&gt;</span>
+    <span style="left:52%;top:8%;font-size:2rem;animation-duration:17s;">𝄢</span>
+    <span style="left:62%;top:48%;font-size:1.5rem;animation-duration:24s;">♪</span>
+    <span style="left:70%;top:78%;font-size:0.7rem;animation-duration:19s;font-family:monospace;">return null;</span>
+    <span style="left:78%;top:28%;font-size:2.4rem;animation-duration:16s;">𝄞</span>
+    <span style="left:86%;top:62%;font-size:1.4rem;animation-duration:21s;">♫</span>
+    <span style="left:22%;top:82%;font-size:0.68rem;animation-duration:23s;font-family:monospace;">@Override</span>
+    <span style="left:48%;top:38%;font-size:1.6rem;animation-duration:14s;">♭</span>
+    <span style="left:90%;top:18%;font-size:0.72rem;animation-duration:18s;font-family:monospace;">public void</span>
+    <span style="left:4%;top:42%;font-size:1.9rem;animation-duration:26s;">𝄫</span>
+    <span style="left:35%;top:52%;font-size:0.7rem;animation-duration:20s;font-family:monospace;">SELECT *</span>
+    <span style="left:58%;top:88%;font-size:2rem;animation-duration:25s;">𝄞</span>
+    <span style="left:75%;top:5%;font-size:0.73rem;animation-duration:17s;font-family:monospace;">new Entity()</span>
+  </div>
+  <nav>
+    <div class="nav-logo">Leonardo Andrés Barros Blanco</div>
+    <ul class="nav-links">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-tag">Oboísta · Desarrollador en formación</p>
+    <h1>Música &amp; <em>Código</em></h1>
+    <p class="hero-sub">Construyo software pensado para músicos. Vengo del oboe y llegué a la programación buscando las herramientas que el mundo musical todavía no tiene.</p>
+    <div class="hero-cta">
+      <a href="https://github.com/Oboebarros" target="_blank" class="btn-primary">GitHub</a>
+      <a href="https://www.linkedin.com/in/leonardos-andr%C3%A9s-barros-blanco/" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-hint">Scroll para explorar</div>
+  </div>
+</header>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <p class="section-label reveal">01 — Sobre mí</p>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2>Oboísta que <em>programa</em></h2>
+      <p>Me dedico al oboe desde la adolescencia. Me formé en la <strong>Universidad de Talca</strong> y también estudié en la <strong>Universidad de Lanús</strong> (Argentina). El oboe no es un instrumento casual — exige precisión, paciencia y años de práctica sostenida.</p>
+      <p>Esa misma disciplina la traje cuando decidí aprender a programar. No llegué al desarrollo por moda, sino porque noté un vacío real: <strong>el mundo musical latinoamericano carece de herramientas tecnológicas propias</strong>. Plataformas de partituras, gestión de repertorios, tiendas especializadas, comunidades digitales para músicos profesionales.</p>
+      <p>Estoy en formación, y eso es exactamente lo que soy: un arquitecto de soluciones para una comunidad que conozco desde adentro.</p>
+    </div>
+    <div class="about-aside reveal">
+      <div class="aside-block">
+        <p class="aside-title">Formación musical</p>
+        <ul class="aside-items">
+          <li>Universidad de Talca <span>Chile</span></li>
+          <li>Universidad de Lanús <span>Argentina</span></li>
+          <li>Musico Oboista <span>Orquestas Sinfonicas - y Grupos Instrumentales</span></li>
+        </ul>
+      </div>
+      <div class="aside-block">
+        <p class="aside-title">Stack tecnológico</p>
+        <ul class="aside-items">
+          <li>Java · Spring Boot <span>Backend</span></li>
+          <li>Spring Security · JPA <span>Seguridad / BD</span></li>
+          <li>MySQL <span>Base de datos</span></li>
+          <li>Thymeleaf · Bootstrap <span>Frontend</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <p class="section-label reveal">02 — Proyectos</p>
+  <h2 class="reveal">Trabajo <em>real</em></h2>
+
+  <div class="project-card reveal">
+    <span class="project-num">01</span>
+    <div class="project-info">
+      <h3>OboeMarket</h3>
+      <p>E-commerce completo para músicos. Desarrollado con Spring Boot y MySQL, incluye autenticación con roles diferenciados (administrador y cliente), gestión de productos, carrito de compras con notificaciones en tiempo real y panel de administración. El nombre viene del oboe.</p>
+      <div class="project-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Spring Security</span>
+        <span class="tag">JPA</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Thymeleaf</span>
+        <span class="tag">Bootstrap</span>
+      </div>
+    </div>
+    <a href="https://github.com/Oboebarros/M-dulo-6-E-commerce" target="_blank" class="project-link">Ver código →</a>
+  </div>
+
+  <div class="project-card reveal">
+    <span class="project-num">02</span>
+    <div class="project-info">
+      <h3>Sonata 12 – H. Purcell</h3>
+      <p>Interpretación de la Sonata 12 de Henry Purcell para 2 Oboes y Corno Inglés.</p>
+      <div class="project-tags">
+        <span class="tag">Oboe</span>
+        <span class="tag">Corno Inglés</span>
+        <span class="tag">H. Purcell</span>
+        <span class="tag">Música de cámara</span>
+      </div>
+    </div>
+    <a href="https://youtu.be/atySC-99OYo?si=WT7hlhwYFOr8RzDC" target="_blank" class="project-link">Ver video →</a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-label reveal">03 — Contacto</p>
+  <div class="contact-grid">
+    <div>
+      <h2 class="reveal">Hablemos <em>juntos</em></h2>
+      <div class="contact-links reveal">
+        <a href="https://github.com/Oboebarros" target="_blank" class="contact-link">
+          GitHub
+          <span>github.com/Oboebarros →</span>
+        </a>
+        <a href="https://www.linkedin.com/in/leonardos-andr%C3%A9s-barros-blanco/" target="_blank" class="contact-link">
+          LinkedIn
+          <span>Leonardo Andrés Barros →</span>
+        </a>
+        <a href="https://youtu.be/atySC-99OYo?si=WT7hlhwYFOr8RzDC" target="_blank" class="contact-link">
+          YouTube
+          <span>Sonata 12 H. Purcell – 2 Oboes y Corno Inglés →</span>
+        </a>
+        <a href="https://www.instagram.com/oboeperkans/" target="_blank" class="contact-link">
+          Instagram
+          <span>@oboeperkans →</span>
+        </a>
+        <a href="mailto:leoboebarros@gmail.com" class="contact-link">
+          Email
+          <span>leoboebarros@gmail.com →</span>
+        </a>
+        <a href="tel:+56947155325" class="contact-link">
+          Teléfono
+          <span>+569 47155325 →</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-quote reveal">
+      "Aprender a programar con el mismo rigor con que aprendí el oboe: despacio, con método, y sin atajos."
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Leonardo Andrés Barros Blanco</p>
+  <p>Oboísta · Desarrollador en formación · Chile</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
